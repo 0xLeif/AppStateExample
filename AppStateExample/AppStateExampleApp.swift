@@ -8,45 +8,26 @@
 import AppState
 import SwiftUI
 
-extension Application {
-    @MainActor
-    var userSettings: Dependency<UserSettings> {
-        dependency(UserSettings())
-    }
-}
-
-class CustomApplication: Application {
-    override func didChangeExternally(notification: Notification) {
-        super.didChangeExternally(notification: notification)
-
-        DispatchQueue.main.async {
-            Application.dependency(\.userSettings).objectWillChange.send()
-        }
-    }
-}
-
 @main
 struct AppStateExampleApp: App {
-    @ObservedObject private var userSettings = Application.dependency(\.userSettings)
-
     init() {
-        Application.promote(to: CustomApplication.self)
-            .logging(isEnabled: true)
+        Application.logging(isEnabled: true)
     }
 
     var body: some Scene {
         WindowGroup {
             NavigationStack {
                 Form {
-                    Section("Basic Examples") {
-                        ExampleContainer(example: BasicAppDependency())
-                        ExampleContainer(example: BasicAppState())
-                        ExampleContainer(example: BasicViewModelAppState())
+                    Section("Examples") {
+                        ExampleContainer(example: StateExample())
+                        ExampleContainer(example: StoredStateExample())
+                        ExampleContainer(example: SyncStateExample())
+                        ExampleContainer(example: FileStateExample())
+                        ExampleContainer(example: SecureStateExample())
+                        ExampleContainer(example: ConstantExample())
+                        ExampleContainer(example: SliceExample())
                     }
-                    Section("Advanced Examples") {
-                        ExampleContainer(example: AdvancedAppDependency())
-                    }
-                    Section("AppState") {
+                    Section("Other") {
                         ExampleContainer(example: AppStateDependency())
                         ExampleContainer(example: ApplicationState())
                         ExampleContainer(example: AppStateExample())
@@ -56,17 +37,6 @@ struct AppStateExampleApp: App {
                     }
                 }
                 .navigationTitle("AppState")
-                .toolbar {
-                    Button(
-                        action: {
-                            userSettings.toggleTheme()
-                        },
-                        label: {
-                            Image(systemName: userSettings.isLightMode ? "moon" : "sun.max")
-                        }
-                    )
-                }
-                .preferredColorScheme(userSettings.isLightMode ? .light : .dark)
             }
         }
     }
