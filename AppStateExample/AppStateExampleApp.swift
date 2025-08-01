@@ -9,6 +9,7 @@ import AppState
 import SwiftUI
 
 extension Application {
+    @MainActor
     var userSettings: Dependency<UserSettings> {
         dependency(UserSettings())
     }
