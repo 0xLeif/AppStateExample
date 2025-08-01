@@ -1,7 +1,7 @@
 import AppState
 import SwiftUI
 
-struct AppStateExample: Example {
+struct AboutAppStateExample: Example {
     var title: String { "@AppState" }
 
     var description: String {
@@ -31,7 +31,7 @@ struct AppStateExample: Example {
                     #"""
                     struct UserNameView: View {
 
-                        @AppState(\\.username) var username
+                        @AppState(\.username) var username
 
                         var body: some View {
                             TextField("Username", text: $username)
@@ -76,5 +76,5 @@ struct AppStateExample: Example {
 }
 
 #Preview {
-    AppStateExample()
+    AboutAppStateExample()
 }

@@ -33,7 +33,7 @@ struct AppStateExampleApp: App {
                     Section("Other") {
                         ExampleContainer(example: AppStateDependency())
                         ExampleContainer(example: ApplicationState())
-                        ExampleContainer(example: AppStateExample())
+                        ExampleContainer(example: AboutAppStateExample())
                     }
                     Section("Current Application State") {
                         CurrentApplicationState()

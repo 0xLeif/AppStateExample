@@ -6,8 +6,8 @@ extension Application {
         state(initial: User(name: "Guest", isLoggedIn: false))
     }
 
-    var userPreferences: StoredState<String> {
-        storedState(initial: "Default Preferences", id: "userPreferences")
+    var theme: StoredState<Theme> {
+        storedState(initial: .system, id: "theme")
     }
 
     var darkModeEnabled: SyncState<Bool> {
