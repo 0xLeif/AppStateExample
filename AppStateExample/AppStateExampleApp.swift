@@ -11,7 +11,10 @@ import SwiftUI
 @main
 struct AppStateExampleApp: App {
     init() {
-        Application.logging(isEnabled: true)
+        Application
+            .logging(isEnabled: true)
+            .load(dependency: \.icloudStore)
+            .load(dependency: \.keychain)
     }
 
     var body: some Scene {

@@ -2,12 +2,12 @@ import AppState
 import SwiftUI
 
 struct CurrentApplicationState: View {
-    @AppState(\.username) private var username
-    @SyncState(\.theme) private var theme
+    @Slice(\.user, \.name) private var username
+    @SyncState(\.darkModeEnabled) private var darkModeEnabled
 
     var body: some View {
         Text("username: \(username)")
-        Text("theme: \(theme)")
+        Text("darkModeEnabled: \(darkModeEnabled)")
     }
 }
 
